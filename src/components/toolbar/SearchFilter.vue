@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { useShipsStore } from '@/stores/shipsStore';
+import { storeToRefs } from 'pinia';
+
+const shipsStore = useShipsStore();
+
+const { shipSearch } = storeToRefs(shipsStore);
+</script>
+<template>
+    <div class="search-section">
+        <label class="filter-item1 search">
+            <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"></path>
+            </svg>
+            <input
+                v-model="shipSearch" 
+                type="text"
+                name="search"
+                placeholder="Search ships by name..."
+                class="search__input"
+            >
+            <button 
+                v-show="shipSearch"
+                @click="shipSearch = ''" 
+                class="search__reset"
+            >
+                <svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
+            </button>
+        </label>
+    </div>
+</template>
+<style lang="scss" scoped>
+
+</style>
