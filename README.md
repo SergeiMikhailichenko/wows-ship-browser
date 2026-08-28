@@ -102,7 +102,7 @@ npm run test
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/SergeiMikhailichenko/wows-ship-browser.git
 cd wows-ship-browser
 npm install
 ```
