@@ -2,6 +2,8 @@
 
 A Vue 3 application for browsing World of Warships ships.
 
+This project was developed as part of a frontend test assignment.
+
 The application allows users to search and filter ships by name, nation, type
 and tier, sort the results and view additional ship information.
 
@@ -72,7 +74,7 @@ tests/
 
 Ship data is loaded from the World of Warships API.
 
-API requests are kept in a separate api layer, while the Pinia store handles
+API requests are kept in a separate `api` layer, while the Pinia store handles
 application state, filters and sorting.
 
 During development, Vite proxy is used for API requests.
@@ -128,3 +130,8 @@ npm run preview
 ## Notes
 Some ship status tags are available in the API but are not visually
 distinguished in the current implementation.
+
+## Disclaimer
+
+World of Warships and its game assets belong to Wargaming. 
+This project was created for a non-commercial test assignment and is not an official Wargaming product.
