@@ -49,7 +49,7 @@ onMounted(() => {
         </button>
       </div>
       <div
-        v-else-if="filteredShips.length === 0"
+        v-else-if="filteredShips.length === 0 && !loading"
         class="ships-page__state"
       >
         <p class="ships-page__empty">
