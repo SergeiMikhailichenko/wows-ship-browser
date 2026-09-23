@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filter',
+  reset: 'Zurücksetzen',
+  shipType: 'Schiffstyp',
+  nation: 'Nation',
+  tier: 'Stufe',
+  search: 'Schiffe suchen...',
+  sortBy: 'Sortieren',
+  tryAgain: 'Erneut versuchen',
+  noShipsFound: 'Keine Schiffe gefunden',
+  total: 'Gesamt',
+  ship: 'Schiff',
+  desc: 'Stufe ▼',
+  asc: 'Stufe ▲',
+  menu: 'Menü',
+  close: 'Menü schließen',
+};

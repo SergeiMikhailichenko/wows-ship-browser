@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filtreler',
+  reset: 'Sıfırla',
+  shipType: 'Gemi Türü',
+  nation: 'Ulus',
+  tier: 'Seviye',
+  search: 'Gemileri ara...',
+  sortBy: 'Sıralama',
+  tryAgain: 'Tekrar dene',
+  noShipsFound: 'Gemi bulunamadı',
+  total: 'Toplam',
+  ship: 'Gemi',
+  desc: 'Seviye ▼',
+  asc: 'Seviye ▲',
+  menu: 'Menü',
+  close: 'Menüyü kapat',
+};

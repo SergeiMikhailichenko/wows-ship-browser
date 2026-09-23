@@ -2,10 +2,17 @@
 import { storeToRefs } from 'pinia';
 import { useShipsStore } from '@/stores/shipsStore';
 import { shipTiers } from '@/constants/shipTiers';
+import { computed } from 'vue';
+import { translations } from '@/locales';
 
 const shipsStore = useShipsStore();
 
-const { selectedLevel } = storeToRefs(shipsStore);
+const {
+  selectedLevel,
+  selectedLanguage,
+ } = storeToRefs(shipsStore);
+
+const tierText = computed(() => translations[selectedLanguage.value].tier)
 
 
 </script>
@@ -13,7 +20,7 @@ const { selectedLevel } = storeToRefs(shipsStore);
 <template>
   <div class="filter-section">
     <span class="filter-section__title">
-      Tier
+      {{ tierText }}
     </span>
     <div class="tier-grid">
         <button 

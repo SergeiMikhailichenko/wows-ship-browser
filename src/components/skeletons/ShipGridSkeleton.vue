@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
     class="ships-grid-skeleton"
   >
     <div
-      v-for="row in 4"
+      v-for="row in 1"
       :key="row"
       class="ships-grid-skeleton__row"
       :style="{ '--columns': columns }"

@@ -1,0 +1,17 @@
+export default {
+  filters: 'Фільтри',
+  reset: 'Скинути',
+  shipType: 'Тип корабля',
+  nation: 'Нація',
+  tier: 'Рівень',
+  search: 'Пошук кораблів...',
+  sortBy: 'Сортування',
+  tryAgain: 'Спробувати ще раз',
+  noShipsFound: 'Кораблів не знайдено',
+  total: 'Всього',
+  ship: 'Корабель',
+  desc: 'Рівень ▼',
+  asc: 'Рівень ▲',
+  menu: 'Меню',
+  close: 'Закрити меню',
+};

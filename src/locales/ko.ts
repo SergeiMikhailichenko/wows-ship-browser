@@ -1,0 +1,17 @@
+export default {
+  filters: '필터',
+  reset: '초기화',
+  shipType: '함종',
+  nation: '국가',
+  tier: '티어',
+  search: '함선 검색...',
+  sortBy: '정렬 기준',
+  tryAgain: '다시 시도',
+  noShipsFound: '함선을 찾을 수 없습니다',
+  total: '총계',
+  ship: '함선',
+  desc: '티어 ▼',
+  asc: '티어 ▲',
+  menu: '메뉴',
+  close: '메뉴 닫기',
+};

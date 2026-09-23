@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filtry',
+  reset: 'Obnovit',
+  shipType: 'Typ lodi',
+  nation: 'Národ',
+  tier: 'Úroveň',
+  search: 'Hledat lodě...',
+  sortBy: 'Řazení',
+  tryAgain: 'Zkusit znovu',
+  noShipsFound: 'Žádné lodě nenalezeny',
+  total: 'Celkem',
+  ship: 'Loď',
+  desc: 'Úroveň ▼',
+  asc: 'Úroveň ▲',
+  menu: 'Nabídka',
+  close: 'Zavřít nabídku',
+};

@@ -40,6 +40,7 @@ onBeforeUnmount(() => {
         <button 
             class="language-menu__button" 
             type="button"
+            :aria-expanded="isLanguageMenuOpen"
             @click="isLanguageMenuOpen = !isLanguageMenuOpen"
         >
             <span class="language-menu__selected">{{ languages[selectedLanguage] }}</span>

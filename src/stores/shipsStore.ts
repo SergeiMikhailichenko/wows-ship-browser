@@ -73,20 +73,21 @@ export const useShipsStore = defineStore('shipsStore', () => {
         const types: Record<string, number> = {};
         const nations: Record<string, number> = {};
 
-        filteredShips.value.forEach((ship) => {
+        filterShips('type').forEach((ship) => {
             ship.tags.forEach((tag) => {
                 if (shipTypeKeys.value.includes(tag)) {
                     types[tag] = (types[tag] || 0) + 1;
                 }
             });
+        });
 
+        filterShips('nation').forEach((ship) => {
             nations[ship.nation] = (nations[ship.nation] || 0) + 1;
-
         });
 
         return {
-            types,
-            nations,
+            types: types,
+            nations: nations,
         };
     });
 
@@ -168,6 +169,38 @@ export const useShipsStore = defineStore('shipsStore', () => {
         }
     }
 
+    function filterShips(
+        exclude?: 'nation' | 'type' | 'level'
+    ) {
+        return ships.value.filter((ship) => {
+            const nationMatch =
+                exclude === 'nation' ||
+                selectedNation.value.length === 0 ||
+                selectedNation.value.includes(ship.nation);
+
+            const typeMatch =
+                exclude === 'type' ||
+                selectedType.value.length === 0 ||
+                ship.tags.some(tag => selectedType.value.includes(tag));
+
+            const levelMatch =
+                exclude === 'level' ||
+                selectedLevel.value.length === 0 ||
+                selectedLevel.value.includes(ship.level);
+
+            const textMatch =
+                shipSearch.value === '' ||
+                ship.tags.some(tag =>
+                    tag.toLowerCase().includes(shipSearch.value.toLowerCase())
+                ) ||
+                ship.name.toLowerCase().includes(shipSearch.value.toLowerCase()) ||
+                Object.values(ship.localization.mark).some(mark =>
+                    mark.toLowerCase().includes(shipSearch.value.toLowerCase())
+                );
+
+            return nationMatch && typeMatch && levelMatch && textMatch;
+        });
+    };
     // UI
     function toggleSidebar() {
         isSidebarOpen.value = !isSidebarOpen.value;

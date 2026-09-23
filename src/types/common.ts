@@ -1,5 +1,4 @@
 import type { languages } from "@/constants/languages";
-import type { sortOptions } from "@/constants/sort";
 
 export interface LocalizationText {
     ru: string;
@@ -30,4 +29,4 @@ export interface MediaPathResponse {
 
 export type Language = keyof typeof languages
 
-export type Sort = keyof typeof sortOptions
+export type Sort = 'desc' | 'asc';

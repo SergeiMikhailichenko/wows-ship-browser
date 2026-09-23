@@ -1,0 +1,17 @@
+export default {
+  filters: '篩選',
+  reset: '重設',
+  shipType: '艦船類型',
+  nation: '國家',
+  tier: '等級',
+  search: '搜尋艦船...',
+  sortBy: '排序',
+  tryAgain: '再試一次',
+  noShipsFound: '找不到艦船',
+  total: '總計',
+  ship: '艦船',
+  desc: '等級 ▼',
+  asc: '等級 ▲',
+  menu: '選單',
+  close: '關閉選單',
+};

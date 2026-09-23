@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filters',
+  reset: 'Resetten',
+  shipType: 'Scheepstype',
+  nation: 'Natie',
+  tier: 'Niveau',
+  search: 'Schepen zoeken...',
+  sortBy: 'Sorteren op',
+  tryAgain: 'Opnieuw proberen',
+  noShipsFound: 'Geen schepen gevonden',
+  total: 'Totaal',
+  ship: 'Schip',
+  desc: 'Niveau ▼',
+  asc: 'Niveau ▲',
+  menu: 'Menu',
+  close: 'Menu sluiten',
+};

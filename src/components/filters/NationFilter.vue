@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useShipsStore } from '@/stores/shipsStore';
 import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
+import { translations } from '@/locales';
 
 const shipsStore = useShipsStore();
 
@@ -12,16 +14,17 @@ const {
   filterCounts,
 } = storeToRefs(shipsStore);
 
+const nationText = computed(() => translations[selectedLanguage.value].nation)
 
 </script>
 
 <template>
   <div class="filter-section">
     <span class="filter-section__title">
-      Nation
+      {{ nationText }}
     </span>
     <div class="filter-list">
-      <label 
+      <div 
         v-for="nation in nations"
         :key="nation.name"
         class="filter-item"
@@ -40,7 +43,7 @@ const {
         <span class="filter-item__count">
           {{ filterCounts.nations[nation.name] || 0 }}
         </span>
-      </label>
+      </div>
     </div>
   </div>
 </template>

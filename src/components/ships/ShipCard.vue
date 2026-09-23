@@ -5,6 +5,7 @@ import { storeToRefs } from 'pinia';
 import type { Ship } from '@/types/ships';
 import { useShipsStore } from '@/stores/shipsStore';
 import { shipTiers } from '@/constants/shipTiers';
+import { translations } from '@/locales';
 
 const props = defineProps<{
   ship: Ship;
@@ -63,10 +64,13 @@ const typeIcon = computed(() => shipTypeIcon.value ? props.mediaPath + shipTypeI
 
 const nationIcon = computed(() => shipNationIcon.value ? props.mediaPath + shipNationIcon.value : '');
 
+// TEXT
+const tierText = computed(() => translations[selectedLanguage.value].tier);
+
 </script>
 
 <template>
-  <div
+  <button
     class="ship-card"
     @click="emit('select')"
     >
@@ -80,7 +84,7 @@ const nationIcon = computed(() => shipNationIcon.value ? props.mediaPath + shipN
         <div class="ship-card__overlay"></div>
         
         <div class="ship-card__tier">
-            Tier {{ shipLevelText }}
+            {{ tierText }} {{ shipLevelText }}
         </div>
         
         <div class="ship-card__type">
@@ -106,7 +110,7 @@ const nationIcon = computed(() => shipNationIcon.value ? props.mediaPath + shipN
             <p>{{ shipNationText }}</p>
         </div>
     </div>
-  </div>
+  </button>
 </template>
 
 <style lang="scss" scoped>

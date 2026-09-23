@@ -31,7 +31,7 @@ const grid = ref<HTMLElement | null>(null);
 let resizeObserver: ResizeObserver;
 
 const cardMinWidth = 280;
-const cardHeight = 326;
+const cardHeight = 320;
 const gap = 20;
 
 const updateColumns = (width: number) => {

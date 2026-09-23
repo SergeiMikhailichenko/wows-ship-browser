@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filtri',
+  reset: 'Reimposta',
+  shipType: 'Tipo di nave',
+  nation: 'Nazione',
+  tier: 'Livello',
+  search: 'Cerca navi...',
+  sortBy: 'Ordina',
+  tryAgain: 'Riprova',
+  noShipsFound: 'Nessuna nave trovata',
+  total: 'Totale',
+  ship: 'Nave',
+  desc: 'Livello ▼',
+  asc: 'Livello ▲',
+  menu: 'Menu',
+  close: 'Chiudi menu',
+};

@@ -1,0 +1,17 @@
+export default {
+  filters: 'Filtry',
+  reset: 'Resetuj',
+  shipType: 'Typ okrętu',
+  nation: 'Nacja',
+  tier: 'Poziom',
+  search: 'Szukaj okrętów...',
+  sortBy: 'Sortowanie',
+  tryAgain: 'Spróbuj ponownie',
+  noShipsFound: 'Nie znaleziono okrętów',
+  total: 'Łącznie',
+  ship: 'Okręt',
+  desc: 'Poziom ▼',
+  asc: 'Poziom ▲',
+  menu: 'Menu',
+  close: 'Zamknij menu',
+};

@@ -1,0 +1,17 @@
+export default {
+  filters: 'ตัวกรอง',
+  reset: 'รีเซ็ต',
+  shipType: 'ประเภทเรือ',
+  nation: 'ประเทศ',
+  tier: 'ระดับ',
+  search: 'ค้นหาเรือ...',
+  sortBy: 'เรียงตาม',
+  tryAgain: 'ลองอีกครั้ง',
+  noShipsFound: 'ไม่พบเรือ',
+  total: 'ทั้งหมด',
+  ship: 'เรือ',
+  desc: 'ระดับ ▼',
+  asc: 'ระดับ ▲',
+  menu: 'เมนู',
+  close: 'ปิดเมนู',
+};

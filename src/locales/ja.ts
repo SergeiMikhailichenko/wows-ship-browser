@@ -1,0 +1,17 @@
+export default {
+  filters: 'フィルター',
+  reset: 'リセット',
+  shipType: '艦種',
+  nation: '国家',
+  tier: 'ティア',
+  search: '艦船を検索...',
+  sortBy: '並べ替え',
+  tryAgain: '再試行',
+  noShipsFound: '艦船が見つかりません',
+  total: '合計',
+  ship: '艦船',
+  desc: 'ティア ▼',
+  asc: 'ティア ▲',
+  menu: 'メニュー',
+  close: 'メニューを閉じる',
+};

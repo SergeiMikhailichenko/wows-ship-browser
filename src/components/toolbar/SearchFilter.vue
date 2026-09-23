@@ -1,10 +1,19 @@
 <script setup lang="ts">
+import { translations } from '@/locales';
 import { useShipsStore } from '@/stores/shipsStore';
 import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
 
 const shipsStore = useShipsStore();
 
-const { shipSearch } = storeToRefs(shipsStore);
+const { 
+    shipSearch,
+    selectedLanguage, 
+    } = storeToRefs(shipsStore);
+
+// TEXT
+const placeholderText = computed(() => translations[selectedLanguage.value].search)
+
 </script>
 <template>
     <div class="search-section">
@@ -16,7 +25,7 @@ const { shipSearch } = storeToRefs(shipsStore);
                 v-model="shipSearch" 
                 type="text"
                 name="search"
-                placeholder="Search ships by name..."
+                v-bind:placeholder="placeholderText"
                 class="search__input"
             >
             <button 

@@ -1,0 +1,17 @@
+export default {
+  filters: '筛选',
+  reset: '重置',
+  shipType: '舰船类型',
+  nation: '国家',
+  tier: '等级',
+  search: '搜索舰船...',
+  sortBy: '排序方式',
+  tryAgain: '重试',
+  noShipsFound: '未找到舰船',
+  total: '总计',
+  ship: '舰船',
+  desc: '等级 ▼',
+  asc: '等级 ▲',
+  menu: '菜单',
+  close: '关闭菜单',
+};

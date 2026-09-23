@@ -1,16 +1,23 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import { storeToRefs } from 'pinia';
+import { translations } from '@/locales';
 
 import { useShipsStore } from '@/stores/shipsStore';
-import { sortOptions } from '@/constants/sort';
+import type { Sort } from '@/types/common';
 
 const shipsStore = useShipsStore();
 const isSortMenuOpen = ref<boolean>(false);
 
 const { 
-    selectedSort, 
+    selectedSort,
+    selectedLanguage,
 } = storeToRefs(shipsStore);
+
+const sortOptions = computed(() => ({
+    desc: translations[selectedLanguage.value].desc,
+    asc: translations[selectedLanguage.value].asc,
+}));
 
 const handleClickOutside = (event: MouseEvent) => {
   const target = event.target as HTMLElement;
@@ -20,7 +27,7 @@ const handleClickOutside = (event: MouseEvent) => {
   }
 };
 
-const selectSort = (key: keyof typeof sortOptions) => {
+const selectSort = (key: Sort) => {
   shipsStore.setSort(key);
   isSortMenuOpen.value = false;
 };
@@ -39,6 +46,7 @@ onBeforeUnmount(() => {
         <button 
             class="sort-menu__button" 
             type="button"
+            :aria-expanded="isSortMenuOpen"
             @click="isSortMenuOpen = !isSortMenuOpen"
         >
             <span class="sort-menu__selected">{{ sortOptions[selectedSort] }}</span>

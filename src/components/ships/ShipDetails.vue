@@ -5,6 +5,7 @@ import { storeToRefs } from 'pinia';
 import type { Ship } from '@/types/ships';
 import { useShipsStore } from '@/stores/shipsStore';
 import { shipTiers } from '@/constants/shipTiers';
+import { translations } from '@/locales';
 
 
 const props = defineProps<{
@@ -68,6 +69,8 @@ const typeIcon = computed(() => shipTypeIcon.value ? mediaPath.value + shipTypeI
 
 const nationIcon = computed(() => shipNationIcon.value ? mediaPath.value + shipNationIcon.value : '');
 
+// TEXT
+const tierText = computed(() => translations[selectedLanguage.value].tier);
 
 </script>
 <template>
@@ -77,7 +80,12 @@ const nationIcon = computed(() => shipNationIcon.value ? mediaPath.value + shipN
       @click="emit('close')"
     ></div>
 
-    <div class="ship-modal__content">
+    <div 
+    class="ship-modal__content"
+    role="dialog"
+    aria-modal="true"
+    :aria-labelledby="`ship-modal-title-${ship.name}`"
+    >
       <button
         class="ship-modal__close"
         type="button"
@@ -94,28 +102,30 @@ const nationIcon = computed(() => shipNationIcon.value ? mediaPath.value + shipN
             :alt="shipNameText"
             class="ship-modal__image"
           >
+          
+          <!-- TYPE -->
+          <div class="ship-modal__type">
+            <img 
+              :src="typeIcon" 
+              :alt="shipTypeText"
+              class="ship-modal__type-icon"
+            >
+            {{ shipTypeText }}
+          </div>
       </div>
       
       <!-- TIER -->
       <div class="ship-modal__tier">
-          Tier {{ shipLevelText }}
-      </div>
-
-      <!-- TYPE -->
-      <div class="ship-modal__type">
-          <img 
-            :src="typeIcon" 
-            :alt="shipTypeText"
-            class="ship-modal__type-icon"
-          >
-      {{ shipTypeText }}
+          {{ tierText }} {{ shipLevelText }}
       </div>
 
       <!-- INFO -->
       <div class="ship-modal__info">
 
           <!-- NAME SHIP -->
-          <h2>{{ shipNameText }}</h2>
+          <h2 :id="`ship-modal-title-${ship.name}`">
+            {{ shipNameText }}
+          </h2>
           
           <!-- NATION -->
           <div class="ship-modal__nation">
