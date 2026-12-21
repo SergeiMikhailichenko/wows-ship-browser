@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Katalog konnte nicht geladen werden',
+  closeDialog: 'Schließen',
   filters: 'Filter',
   reset: 'Zurücksetzen',
   shipType: 'Schiffstyp',

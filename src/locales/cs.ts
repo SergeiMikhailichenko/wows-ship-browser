@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Katalog se nepodařilo načíst',
+  closeDialog: 'Zavřít',
   filters: 'Filtry',
   reset: 'Obnovit',
   shipType: 'Typ lodi',

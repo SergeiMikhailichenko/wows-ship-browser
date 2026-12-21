@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { localize } from "@/types/common";
 import { useShipsStore } from '@/stores/shipsStore';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
@@ -24,26 +25,27 @@ const nationText = computed(() => translations[selectedLanguage.value].nation)
       {{ nationText }}
     </span>
     <div class="filter-list">
-      <div 
+      <button type="button"
+        :aria-pressed="selectedNation.includes(nation.name)"
         v-for="nation in nations"
         :key="nation.name"
         class="filter-item"
         :class="{ 'filter-item--active': selectedNation.includes(nation.name) }"            
          @click="shipsStore.toggleNations(nation.name)"
         >
-        <div class="filter-item__content">
+        <span class="filter-item__content">
           <img 
             :src="`${mediaPath}${nation.icons.tiny}`" 
-            :alt="nation.localization.mark[selectedLanguage]"
+            :alt="localize(nation.localization.mark, selectedLanguage)"
             class="filter-item__icon"
           >
-          <span>{{ nation.localization.mark[selectedLanguage] }}</span>
-        </div>
+          <span>{{ localize(nation.localization.mark, selectedLanguage) }}</span>
+        </span>
 
         <span class="filter-item__count">
           {{ filterCounts.nations[nation.name] || 0 }}
         </span>
-      </div>
+      </button>
     </div>
   </div>
 </template>

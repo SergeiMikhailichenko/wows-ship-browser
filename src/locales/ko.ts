@@ -1,4 +1,6 @@
 export default {
+  loadError: '목록을 불러오지 못했습니다',
+  closeDialog: '닫기',
   filters: '필터',
   reset: '초기화',
   shipType: '함종',

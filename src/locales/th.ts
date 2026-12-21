@@ -1,4 +1,6 @@
 export default {
+  loadError: 'โหลดแค็ตตาล็อกไม่ได้',
+  closeDialog: 'ปิด',
   filters: 'ตัวกรอง',
   reset: 'รีเซ็ต',
   shipType: 'ประเภทเรือ',

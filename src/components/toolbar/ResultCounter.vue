@@ -16,7 +16,7 @@ const totalText = computed(() => translations[selectedLanguage.value].total)
 
 </script>
 <template>
-    <div class="result-count">
+    <div class="result-count" aria-live="polite">
         {{ totalText }}: {{ filteredShips.length }} 
     </div>
 </template>

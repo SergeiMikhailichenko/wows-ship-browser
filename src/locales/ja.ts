@@ -1,4 +1,6 @@
 export default {
+  loadError: 'カタログを読み込めませんでした',
+  closeDialog: '閉じる',
   filters: 'フィルター',
   reset: 'リセット',
   shipType: '艦種',

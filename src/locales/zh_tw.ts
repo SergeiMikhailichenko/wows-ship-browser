@@ -1,4 +1,6 @@
 export default {
+  loadError: '無法載入目錄',
+  closeDialog: '關閉',
   filters: '篩選',
   reset: '重設',
   shipType: '艦船類型',

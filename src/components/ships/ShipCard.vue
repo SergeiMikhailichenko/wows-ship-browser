@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { localize } from "@/types/common";
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 
@@ -25,7 +26,7 @@ const {
 } = storeToRefs(shipsStore)
 
 // SHIP
-const shipNameText = computed(() => props.ship.localization.mark[selectedLanguage.value]);
+const shipNameText = computed(() => localize(props.ship.localization.mark, selectedLanguage.value));
 
 const shipLevelText = computed(() => {
     return shipTiers.find(tier => tier.key === props.ship.level)?.label;
@@ -37,7 +38,7 @@ const shipType = computed(() => {
 });
 
 const shipTypeText = computed(() => {
-  return shipType.value?.localization.mark[selectedLanguage.value];
+  return shipType.value ? localize(shipType.value.localization.mark, selectedLanguage.value) : undefined;
 });
 
 const shipTypeIcon = computed(() => {
@@ -50,7 +51,7 @@ const shipNation = computed(() => {
 });
 
 const shipNationText = computed(() => {
-  return shipNation.value?.localization.mark[selectedLanguage.value];
+  return shipNation.value ? localize(shipNation.value.localization.mark, selectedLanguage.value) : undefined;
 });
 
 const shipNationIcon = computed(() => {

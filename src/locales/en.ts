@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Could not load the catalog',
+  closeDialog: 'Close',
   filters: 'Filters',
   reset: 'Reset',
   shipType: 'Ship Type',

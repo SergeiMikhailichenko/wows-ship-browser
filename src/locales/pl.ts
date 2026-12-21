@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Nie udało się wczytać katalogu',
+  closeDialog: 'Zamknij',
   filters: 'Filtry',
   reset: 'Resetuj',
   shipType: 'Typ okrętu',
