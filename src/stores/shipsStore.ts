@@ -1,23 +1,21 @@
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef, onScopeDispose } from 'vue';
 import { defineStore } from 'pinia';
 
 import type { Ship } from '@/types/ships';
 import type { Nation } from '@/types/nations';
 import type { ShipTypeItem } from '@/types/shipTypes';
 import type { Sort, Language } from '@/types/common';
-import { 
-    getShips, 
-    getNations, 
-    getShipTypes, 
-    getMediaPath 
-} from '@/api/shipsApi';
+import { loadCatalog } from '@/api/shipsApi';
+import { indexShip, selectShips } from './catalog';
+import { translations } from '@/locales';
 
 export const useShipsStore = defineStore('shipsStore', () => {
     // State
     const loading = ref<boolean>(false);
-    const error = ref<string | null>(null);
+    const failed = ref(false);
 
-    const ships = ref<Ship[]>([]);
+    // Catalog rows are immutable. Replace the array to rebuild the search index.
+    const ships = shallowRef<Ship[]>([]);
     const nations = ref<Nation[]>([]);
     const shipTypes = ref<ShipTypeItem[]>([]);
     const mediaPath = ref<string>('');
@@ -32,111 +30,54 @@ export const useShipsStore = defineStore('shipsStore', () => {
     const shipSearch = ref<string>('');
 
     const isSidebarOpen = ref<boolean>(false);
-    
-    const shipTypeKeys = ref<string[]>([]);
 
-    // Computed
+    const error = computed(() => failed.value ? translations[selectedLanguage.value].loadError : null);
+    const index = computed(() => ships.value.map(indexShip));
+    const typeKeys = computed(() => new Set(shipTypes.value.map(type => type.key)));
+    const selection = computed(() => selectShips(index.value, typeKeys.value, {
+        nations: selectedNation.value,
+        types: selectedType.value,
+        levels: selectedLevel.value,
+        query: shipSearch.value,
+    }));
+    const filterCounts = computed(() => selection.value.counts);
     const filteredShips = computed(() => {
-        return ships.value
-            .filter((ship) => {
-                const nationMatch = selectedNation.value.length === 0 || selectedNation.value.includes(ship.nation);
-                
-                const typeMatch = selectedType.value.length === 0 || ship.tags.some(tag => selectedType.value.includes(tag));
-                
-                const levelMatch = selectedLevel.value.length === 0 || selectedLevel.value.includes(ship.level);
-                
-                const textMatch = shipSearch.value === '' || 
-                    ship.tags.some(tag => tag.toLowerCase().includes(shipSearch.value?.toLowerCase())) ||
-                    ship.name.toLowerCase().includes(shipSearch.value.toLowerCase()) ||
-                    Object.values(ship.localization.mark).some(mark => mark.toLowerCase().includes(shipSearch.value?.toLowerCase()))
-
-                return nationMatch && typeMatch && levelMatch && textMatch;
-            })
-            .sort((a, b) => {
-                if (selectedSort.value === 'desc') {
-                    return b.level - a.level;
-                }
-            return a.level - b.level;
-        });
+        const direction = selectedSort.value === 'asc' ? 1 : -1;
+        return [...selection.value.matches].sort((a, b) => direction * (a.level - b.level));
     });
+    const activeFiltersCount = computed(() =>
+        selectedNation.value.length + selectedType.value.length +
+        selectedLevel.value.length + Number(Boolean(shipSearch.value.trim()))
+    );
 
-    const activeFiltersCount = computed(() => {
-        return (
-            selectedNation.value.length +
-            selectedType.value.length +
-            selectedLevel.value.length +
-            (shipSearch.value ? 1 : 0)
-        );
-    });
+    let current: AbortController | undefined;
+    onScopeDispose(() => current?.abort());
 
-    const filterCounts = computed(() => {
-        const types: Record<string, number> = {};
-        const nations: Record<string, number> = {};
-
-        filterShips('type').forEach((ship) => {
-            ship.tags.forEach((tag) => {
-                if (shipTypeKeys.value.includes(tag)) {
-                    types[tag] = (types[tag] || 0) + 1;
-                }
-            });
-        });
-
-        filterShips('nation').forEach((ship) => {
-            nations[ship.nation] = (nations[ship.nation] || 0) + 1;
-        });
-
-        return {
-            types: types,
-            nations: nations,
-        };
-    });
-
-    // Data loading
-    async function fetchShips() {
-        const response = await getShips();
-        ships.value = Object.values(response.data);
-    }
-    
-    async function fetchNations() {
-        const response = await getNations();
-        nations.value = response.data;
-    }
-    
-    async function fetchShipTypes() {
-        const response = await getShipTypes();
-        shipTypes.value = Object.entries(response.data)
-            .map(([key, type]) => ({
-                key,
-                ...type,
-            }))
-            .sort((a, b) => a.sort_order - b.sort_order);
-
-        shipTypeKeys.value = shipTypes.value.map(type => type.key);
-    }
-
-    async function fetchMediaPath() {
-        const response = await getMediaPath();
-        mediaPath.value = response.data;
-    }
-    
     async function initialize() {
+        current?.abort();
+        const attempt = new AbortController();
+        current = attempt;
         loading.value = true;
-        error.value = null;
+        failed.value = false;
         try {
-          await Promise.all([
-            fetchShips(),
-            fetchNations(),
-            fetchShipTypes(),
-            fetchMediaPath(),
-          ]);
-        } catch (err) {
-          console.error(err);
-          error.value = 'Failed to load data';
+            const catalog = await loadCatalog(attempt.signal);
+            if (attempt.signal.aborted) return;
+            ships.value = catalog.ships;
+            nations.value = catalog.nations;
+            shipTypes.value = catalog.shipTypes;
+            mediaPath.value = catalog.mediaPath;
+        } catch {
+            if (attempt.signal.aborted) return;
+            attempt.abort();
+            failed.value = true;
         } finally {
-          loading.value = false;
+            if (current === attempt) {
+                current = undefined;
+                loading.value = false;
+            }
         }
     }
-        
+
     // Filters
     function resetAllFilters() {
         selectedNation.value = [];
@@ -169,38 +110,6 @@ export const useShipsStore = defineStore('shipsStore', () => {
         }
     }
 
-    function filterShips(
-        exclude?: 'nation' | 'type' | 'level'
-    ) {
-        return ships.value.filter((ship) => {
-            const nationMatch =
-                exclude === 'nation' ||
-                selectedNation.value.length === 0 ||
-                selectedNation.value.includes(ship.nation);
-
-            const typeMatch =
-                exclude === 'type' ||
-                selectedType.value.length === 0 ||
-                ship.tags.some(tag => selectedType.value.includes(tag));
-
-            const levelMatch =
-                exclude === 'level' ||
-                selectedLevel.value.length === 0 ||
-                selectedLevel.value.includes(ship.level);
-
-            const textMatch =
-                shipSearch.value === '' ||
-                ship.tags.some(tag =>
-                    tag.toLowerCase().includes(shipSearch.value.toLowerCase())
-                ) ||
-                ship.name.toLowerCase().includes(shipSearch.value.toLowerCase()) ||
-                Object.values(ship.localization.mark).some(mark =>
-                    mark.toLowerCase().includes(shipSearch.value.toLowerCase())
-                );
-
-            return nationMatch && typeMatch && levelMatch && textMatch;
-        });
-    };
     // UI
     function toggleSidebar() {
         isSidebarOpen.value = !isSidebarOpen.value;
@@ -221,18 +130,18 @@ export const useShipsStore = defineStore('shipsStore', () => {
         nations,
         shipTypes,
         mediaPath,
-        
+
         loading,
         error,
 
         selectedLanguage,
         selectedSort,
-        
+
         selectedNation,
         selectedType,
         selectedLevel,
         shipSearch,
-        
+
         isSidebarOpen,
 
         // Computed
@@ -248,10 +157,10 @@ export const useShipsStore = defineStore('shipsStore', () => {
         toggleNations,
         toggleType,
         toggleLevel,
-        
+
         // UI
         toggleSidebar,
-        
+
         // Settings
         setLanguage,
         setSort,

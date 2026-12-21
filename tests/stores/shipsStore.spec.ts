@@ -537,6 +537,31 @@ describe('Ships Store', () => {
 
     describe('filteredShips', () => {
      
+      it('matches a translated name independently of the current locale', () => {
+        setActivePinia(createPinia());
+        const store = useShipsStore();
+        store.ships = mockShips;
+        store.shipSearch = '  敷島  ';
+        expect(store.filteredShips.map(ship => ship.name)).toEqual(['PJSB510_Shikishima']);
+        store.shipSearch = '   ';
+        expect(store.activeFiltersCount).toBe(0);
+        expect(store.filteredShips).toHaveLength(4);
+      });
+
+      it('keeps competing nations visible and counts only matching tiers', () => {
+        setActivePinia(createPinia());
+        const store = useShipsStore();
+        store.ships = mockShips;
+        store.selectedNation = ['usa'];
+        expect(store.filterCounts.nations.usa).toBe(3);
+        expect(Object.keys(store.filterCounts.nations)).toHaveLength(2);
+        store.selectedLevel = [10];
+        expect(store.filteredShips).toEqual([]);
+        expect(Object.values(store.filterCounts.nations)).toEqual([1]);
+        store.shipSearch = 'missing';
+        expect(store.filterCounts.nations).toEqual({});
+      });
+
       it('returns all ships without filters', () => {
         setActivePinia(createPinia());
     

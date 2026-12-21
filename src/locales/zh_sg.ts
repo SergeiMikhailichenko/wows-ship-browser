@@ -1,4 +1,6 @@
 export default {
+  loadError: '无法加载目录',
+  closeDialog: '关闭',
   filters: '筛选',
   reset: '重置',
   shipType: '舰船类型',

@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Katalog yüklenemedi',
+  closeDialog: 'Kapat',
   filters: 'Filtreler',
   reset: 'Sıfırla',
   shipType: 'Gemi Türü',

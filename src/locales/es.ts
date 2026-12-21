@@ -1,4 +1,6 @@
 export default {
+  loadError: 'No se pudo cargar el catálogo',
+  closeDialog: 'Cerrar',
   filters: 'Filtros',
   reset: 'Restablecer',
   shipType: 'Tipo de barco',

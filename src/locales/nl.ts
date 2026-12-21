@@ -1,4 +1,6 @@
 export default {
+  loadError: 'De catalogus kon niet worden geladen',
+  closeDialog: 'Sluiten',
   filters: 'Filters',
   reset: 'Resetten',
   shipType: 'Scheepstype',

@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Не удалось загрузить данные',
+  closeDialog: 'Закрыть',
   filters: 'Фильтры',
   reset: 'Сбросить',
   shipType: 'Тип корабля',

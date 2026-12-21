@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { localize } from "@/types/common";
 import { storeToRefs } from 'pinia';
 import { useShipsStore } from '@/stores/shipsStore';
 import { computed } from 'vue';
@@ -24,26 +25,27 @@ const shipTypeText = computed(() => translations[selectedLanguage.value].shipTyp
       {{ shipTypeText }}
     </span>
     <div class="filter-list">
-      <div 
+      <button type="button"
+        :aria-pressed="selectedType.includes(shipType.key)"
         v-for="shipType in shipTypes"
         :key="shipType.key"
         class="filter-item"
         :class="{ 'filter-item--active': selectedType.includes(shipType.key) }"            
         @click="shipsStore.toggleType(shipType.key)"
         >
-        <div class="filter-item__content">
+        <span class="filter-item__content">
           <img 
             :src="mediaPath + shipType.icons.default" 
-            :alt="shipType.localization.mark[selectedLanguage]"
+            :alt="localize(shipType.localization.mark, selectedLanguage)"
             class="filter-item__icon"
           >
-          <span>{{ shipType.localization.mark[selectedLanguage] }}</span>
-        </div>
+          <span>{{ localize(shipType.localization.mark, selectedLanguage) }}</span>
+        </span>
 
         <span class="filter-item__count">
           {{ filterCounts.types[shipType.key] || 0 }}
         </span>
-      </div>
+      </button>
     </div>
   </div>
 </template>

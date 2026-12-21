@@ -1,4 +1,6 @@
 export default {
+  loadError: 'Не вдалося завантажити каталог',
+  closeDialog: 'Закрити',
   filters: 'Фільтри',
   reset: 'Скинути',
   shipType: 'Тип корабля',

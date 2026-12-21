@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, computed } from 'vue';
+import { onMounted, computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useShipsStore } from '@/stores/shipsStore';
 
@@ -23,6 +23,10 @@ const {
 const tryAgainText = computed(() => translations[selectedLanguage.value].tryAgain);
 const noShipsFoundText = computed(() => translations[selectedLanguage.value].noShipsFound);
 
+watch(selectedLanguage, language => {
+  document.documentElement.lang = language.replace('_', '-');
+}, { immediate: true });
+
 onMounted(() => {
   shipsStore.initialize();
 });
@@ -40,7 +44,7 @@ onMounted(() => {
 
       <div v-else-if="error" class="ships-page__state">
         
-        <p class="ships-page__error">
+        <p role="alert" class="ships-page__error">
           {{ error }}
         </p>
         
@@ -56,7 +60,7 @@ onMounted(() => {
         v-else-if="filteredShips.length === 0"
         class="ships-page__state"
       >
-        <p class="ships-page__empty">
+        <p role="status" class="ships-page__empty">
           {{ noShipsFoundText }}
         </p>
       </div>

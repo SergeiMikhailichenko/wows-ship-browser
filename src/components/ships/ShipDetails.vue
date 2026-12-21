@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { localize } from "@/types/common";
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 
 import type { Ship } from '@/types/ships';
@@ -16,6 +17,10 @@ const emit = defineEmits<{
     close: [];
 }>();
 
+const dialog = ref<HTMLDialogElement>();
+onMounted(() => dialog.value?.showModal());
+onBeforeUnmount(() => dialog.value?.close());
+
 const shipsStore = useShipsStore();
 
 const {
@@ -26,9 +31,9 @@ const {
 } = storeToRefs(shipsStore);
 
 // SHIP
-const shipNameText = computed(() => props.ship.localization.mark[selectedLanguage.value]);
+const shipNameText = computed(() => localize(props.ship.localization.mark, selectedLanguage.value));
 
-const shipDescriptionText = computed(() =>  props.ship.localization.description[selectedLanguage.value]);
+const shipDescriptionText = computed(() =>  localize(props.ship.localization.description, selectedLanguage.value));
 
 const shipLevelText = computed(() => {
   return shipTiers
@@ -42,7 +47,7 @@ const shipType = computed(() => {
 });
 
 const shipTypeText = computed(() => {
-  return shipType.value?.localization.mark[selectedLanguage.value];
+  return shipType.value ? localize(shipType.value.localization.mark, selectedLanguage.value) : undefined;
 });
 
 const shipTypeIcon = computed(() => {
@@ -54,8 +59,8 @@ const shipNation = computed(() => {
   return nations.value.find(nation => nation.name === props.ship.nation);
 });
 
-const shipNationText = computed(() => {;
-  return shipNation.value?.localization.mark[selectedLanguage.value];
+const shipNationText = computed(() => {
+  return shipNation.value ? localize(shipNation.value.localization.mark, selectedLanguage.value) : undefined;
 });
 
 const shipNationIcon = computed(() => {
@@ -74,22 +79,19 @@ const tierText = computed(() => translations[selectedLanguage.value].tier);
 
 </script>
 <template>
-  <div class="ship-modal">
+  <dialog ref="dialog" class="ship-modal"
+    :aria-labelledby="`ship-modal-title-${ship.name}`"
+    @cancel.prevent="emit('close')">
     <div
       class="ship-modal__backdrop"
       @click="emit('close')"
     ></div>
 
-    <div 
-    class="ship-modal__content"
-    role="dialog"
-    aria-modal="true"
-    :aria-labelledby="`ship-modal-title-${ship.name}`"
-    >
+    <div class="ship-modal__content">
       <button
         class="ship-modal__close"
         type="button"
-        aria-label="Close"
+        :aria-label="translations[selectedLanguage].closeDialog" autofocus
         @click="emit('close')"
       >
         ×
@@ -142,7 +144,7 @@ const tierText = computed(() => translations[selectedLanguage.value].tier);
           <p>{{ shipDescriptionText }}</p>
       </div>
     </div>
-  </div>
+  </dialog>
 </template>
 <style lang="scss">
 

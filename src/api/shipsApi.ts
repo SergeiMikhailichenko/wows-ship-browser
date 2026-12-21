@@ -1,29 +1,44 @@
 import axios from 'axios';
 import type { MediaPathResponse } from '@/types/common';
 import type { NationsResponse } from '@/types/nations';
-import type { ShipsResponse } from '@/types/ships';
 import type { ShipTypesResponse } from '@/types/shipTypes';
+import type { ShipsResponse } from '@/types/ships';
 
-export async function getMediaPath(): Promise<MediaPathResponse> {
-  const apiLink = '/api/encyclopedia/en/media_path/';
-  const response = await axios.get<MediaPathResponse>(apiLink);
-  return response.data;
+interface Endpoints {
+  vehicles: ShipsResponse;
+  nations: NationsResponse;
+  vehicle_types_common: ShipTypesResponse;
+  media_path: MediaPathResponse;
 }
 
-export async function getNations(): Promise<NationsResponse> {
-  const apiLink = '/api/encyclopedia/en/nations/';
-  const response = await axios.get<NationsResponse>(apiLink);
-  return response.data;
+async function request<K extends keyof Endpoints>(key: K, signal: AbortSignal) {
+  const { data } = await axios.get<Endpoints[K]>(`/api/encyclopedia/en/${key}/`, {
+    signal,
+    timeout: 60_000,
+  });
+  if (data.status !== 'ok' || data.data == null) {
+    throw new Error(`Invalid encyclopedia response: ${key}`);
+  }
+  return data.data;
 }
 
-export async function getShips(): Promise<ShipsResponse> {
-  const apiLink = '/api/encyclopedia/en/vehicles/';
-  const response = await axios.get(apiLink);
-  return response.data;
-}
-
-export async function getShipTypes(): Promise<ShipTypesResponse> {
-  const apiLink = '/api/encyclopedia/en/vehicle_types_common/';
-  const response = await axios.get<ShipTypesResponse>(apiLink);
-  return response.data;
+export async function loadCatalog(signal: AbortSignal) {
+  const [vehicles, nations, types, mediaPath] = await Promise.all([
+    request('vehicles', signal),
+    request('nations', signal),
+    request('vehicle_types_common', signal),
+    request('media_path', signal),
+  ]);
+  if (!Array.isArray(nations) || typeof mediaPath !== 'string' ||
+      typeof vehicles !== 'object' || typeof types !== 'object') {
+    throw new Error('Invalid catalog format');
+  }
+  return {
+    ships: Object.values(vehicles),
+    nations,
+    shipTypes: Object.entries(types)
+      .map(([key, type]) => ({ key, ...type }))
+      .sort((a, b) => a.sort_order - b.sort_order),
+    mediaPath,
+  };
 }

@@ -27,7 +27,7 @@ const tierText = computed(() => translations[selectedLanguage.value].tier)
             v-for="tier in shipTiers"
             :key="tier.key"
             type="button"
-            class="tier-button"
+            :aria-pressed="selectedLevel.includes(tier.key)" class="tier-button"
             :class="{ 'tier-button--active': selectedLevel.includes(tier.key) }"
             @click="shipsStore.toggleLevel(tier.key)"
         >

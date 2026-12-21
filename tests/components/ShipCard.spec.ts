@@ -102,7 +102,7 @@ describe('ShipCard', () => {
             "nation": "ussr"
         };
 
-  it('renders ship name', () => {
+  it('renders a translated ship and emits selection on click', async () => {
     const store = useShipsStore();
 
     store.mediaPath = 'https://wows-gloss-icons.wgcdn.co/icons/';
@@ -195,5 +195,11 @@ describe('ShipCard', () => {
     });
 
     expect(wrapper.text()).toContain('Smolensk');
+    store.setLanguage('ru');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.text()).toContain('Смоленск');
+    await wrapper.get('button').trigger('click');
+    expect(wrapper.emitted('select')).toHaveLength(1);
+    wrapper.unmount();
   });
 });
